@@ -13,17 +13,17 @@ function StatTile({ label, value, change, index }: { label: string; value: strin
   return (
     <div
       style={{ "--i": index } as React.CSSProperties}
-      className="rounded-pill border-2 border-line p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-slate"
+      className="rounded-pill border-2 border-line p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/40"
     >
-      <p className="text-small font-light">{label}</p>
+      <p className="text-small">{label}</p>
       <p className="mt-1 text-[2rem] leading-tight font-bold tabular-nums">{value}</p>
       {change ? (
-        <p className={`mt-1 text-sm ${up ? "text-green-700" : "text-red-700"}`}>
+        <p className={`mt-1 text-sm ${up ? "text-green-700" : "text-nonveg"}`}>
           <span aria-hidden>{up ? "▲" : "▼"}</span> {up ? "+" : ""}
-          {change.pct}% <span className="text-black/50">vs {change.label}</span>
+          {change.pct}% <span className="text-muted">vs {change.label}</span>
         </p>
       ) : (
-        <p className="mt-1 text-sm text-black/50">No data for the previous month</p>
+        <p className="mt-1 text-sm text-muted">No data for the previous month</p>
       )}
     </div>
   );

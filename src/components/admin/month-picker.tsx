@@ -15,7 +15,7 @@ export function MonthPicker({ value, months }: { value: string; months: { key: s
       <select
         value={value}
         onChange={(e) => startTransition(() => router.push(`${pathname}?month=${e.target.value}` as never, { scroll: false }))}
-        className="rounded-card border border-line bg-white px-3 py-2 text-small focus:border-salmon focus:outline-none"
+        className="rounded-card border border-line bg-white px-3 py-2 text-small focus:border-accent focus:outline-none"
       >
         {months.map((m) => (
           <option key={m.key} value={m.key}>

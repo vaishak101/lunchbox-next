@@ -14,7 +14,7 @@ export default async function AdminLoginPage({ searchParams }: PageProps<"/admin
       aside={<DemoButtons only="admin" />}
     >
       {reset && (
-        <p className="mb-6 animate-fade-up rounded-card bg-salmon-soft p-4 text-small">
+        <p className="mb-6 animate-fade-up rounded-card bg-accent-soft p-4 text-small">
           Password updated. Log in with your new password.
         </p>
       )}

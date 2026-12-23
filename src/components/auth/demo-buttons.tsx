@@ -4,9 +4,9 @@ import { SubmitButton } from "@/components/form";
 /** One-click entry for portfolio visitors. Works without JavaScript. */
 export function DemoButtons({ only }: { only?: "user" | "admin" }) {
   return (
-    <div className="rounded-pill border-2 border-dashed border-salmon/70 bg-salmon-soft/40 p-5">
+    <div className="rounded-pill border-2 border-dashed border-accent/70 bg-accent-soft/40 p-5">
       <p className="mb-1 text-body font-bold">Just looking around?</p>
-      <p className="mb-4 text-small font-light">
+      <p className="mb-4 text-small">
         Jump straight in with a demo account. Demo data is reset every night.
       </p>
       <div className="flex flex-col gap-3 sm:flex-row">

@@ -54,7 +54,7 @@ export function ForgotForm() {
       <Field name="email" label="Enter your Email Address" type="email" autoComplete="email" state={state} />
       <SubmitButton pendingText="Sending…">Send Mail!</SubmitButton>
       {state.ok && (
-        <p className="animate-fade-up rounded-card bg-salmon-soft p-4 text-small">{state.message}</p>
+        <p className="animate-fade-up rounded-card bg-accent-soft p-4 text-small">{state.message}</p>
       )}
     </form>
   );

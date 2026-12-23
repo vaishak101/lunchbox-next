@@ -14,7 +14,7 @@ export default async function ResetPasswordPage({ searchParams }: PageProps<"/re
       ) : (
         <p className="text-body">
           This link is missing its token.{" "}
-          <Link href="/forgot-password" className="font-bold text-brand hover:underline">
+          <Link href="/forgot-password" className="font-bold text-primary hover:underline">
             Request a new one
           </Link>
           .

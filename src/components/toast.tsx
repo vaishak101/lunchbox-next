@@ -10,8 +10,8 @@ const ToastContext = createContext<ToastApi | null>(null);
 
 const kindStyles: Record<ToastKind, string> = {
   success: "border-veg",
-  error: "border-red-500",
-  info: "border-salmon",
+  error: "border-nonveg",
+  info: "border-accent",
 };
 const kindIcon: Record<ToastKind, string> = { success: "✓", error: "!", info: "i" };
 

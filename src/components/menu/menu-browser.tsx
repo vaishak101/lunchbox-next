@@ -107,7 +107,7 @@ export function MenuBrowser({ menu }: { menu: MenuEntry[] }) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search dishes…"
               aria-label="Search dishes"
-              className="min-w-0 flex-1 rounded-card border border-line px-4 py-2.5 text-body transition-[border-color,box-shadow] focus:border-salmon focus:shadow-[0_0_0_4px_var(--color-salmon-soft)] focus:outline-none"
+              className="min-w-0 flex-1 rounded-card border border-line px-4 py-2.5 text-body transition-[border-color,box-shadow] focus:border-accent focus:shadow-[0_0_0_4px_var(--color-accent-soft)] focus:outline-none"
             />
             <label className="flex cursor-pointer items-center gap-2 text-small select-none">
               <span
@@ -137,8 +137,8 @@ export function MenuBrowser({ menu }: { menu: MenuEntry[] }) {
                 aria-pressed={category === c}
                 className={`shrink-0 rounded-full border px-4 py-1.5 text-small transition-all duration-300 ${
                   category === c
-                    ? "border-brand bg-brand text-white shadow-[0_6px_16px_-8px_rgb(85_26_139_/_0.7)]"
-                    : "border-line hover:border-brand/50"
+                    ? "border-primary bg-primary text-white shadow-[0_6px_16px_-8px_rgb(85_26_139_/_0.7)]"
+                    : "border-line hover:border-primary/50"
                 }`}
               >
                 {c === "all" ? "All" : CATEGORY_LABELS[c]}
@@ -149,7 +149,7 @@ export function MenuBrowser({ menu }: { menu: MenuEntry[] }) {
 
         {/* Items: original .menu-wrap li */}
         {visible.length === 0 ? (
-          <p className="animate-fade-in py-16 text-center text-body font-light">No dishes match your filters.</p>
+          <p className="animate-fade-in py-16 text-center text-body">No dishes match your filters.</p>
         ) : (
           <ul key={`${category}-${vegOnly}`} className="stagger space-y-2.5">
             {visible.map((m, i) => (
@@ -159,7 +159,7 @@ export function MenuBrowser({ menu }: { menu: MenuEntry[] }) {
                     <VegMark veg={m.veg} />
                     <h2 className="text-body-lg font-bold">{m.name}</h2>
                   </div>
-                  <p className="text-body font-light">{m.description}</p>
+                  <p className="text-body">{m.description}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-4 sm:flex-col sm:items-end sm:gap-1.5">
                   <p className="text-body font-bold">{formatPrice(m.pricePaise)}</p>
@@ -187,19 +187,19 @@ export function MenuBrowser({ menu }: { menu: MenuEntry[] }) {
       />
       <aside
         aria-label="Your cart"
-        className={`fixed inset-x-0 bottom-0 z-50 max-h-[80dvh] overflow-y-auto rounded-t-[24px] border-t-4 border-salmon bg-white p-5 transition-transform duration-500 ease-out-soft lg:sticky lg:top-24 lg:z-auto lg:max-h-[calc(100dvh-8rem)] lg:translate-y-0 lg:self-start lg:rounded-pill lg:border-[3px] ${
+        className={`fixed inset-x-0 bottom-0 z-50 max-h-[80dvh] overflow-y-auto rounded-t-[24px] border-t-4 border-accent bg-white p-5 transition-transform duration-500 ease-out-soft lg:sticky lg:top-24 lg:z-auto lg:max-h-[calc(100dvh-8rem)] lg:translate-y-0 lg:self-start lg:rounded-pill lg:border-[3px] ${
           drawerOpen ? "translate-y-0" : "translate-y-full"
         }`}
       >
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-body-lg font-bold">Your Box</h2>
-          <span key={bump} className="grid h-7 min-w-7 animate-pop place-items-center rounded-full bg-brand px-2 text-small font-bold text-white">
+          <span key={bump} className="grid h-7 min-w-7 animate-pop place-items-center rounded-full bg-primary px-2 text-small font-bold text-white">
             {count}
           </span>
         </div>
 
         {lines.length === 0 ? (
-          <p className="py-8 text-center text-small font-light">Your box is empty. Add something tasty!</p>
+          <p className="py-8 text-center text-small">Your box is empty. Add something tasty!</p>
         ) : (
           <ul className="mb-4 space-y-3">
             {lines.map(({ item, qty }) => (
@@ -213,7 +213,7 @@ export function MenuBrowser({ menu }: { menu: MenuEntry[] }) {
                   <button
                     type="button"
                     onClick={() => setQty(item.id, 0)}
-                    className="text-xs text-red-600 underline-offset-2 hover:underline"
+                    className="text-xs text-nonveg underline-offset-2 hover:underline"
                   >
                     Remove
                   </button>
@@ -224,7 +224,7 @@ export function MenuBrowser({ menu }: { menu: MenuEntry[] }) {
         )}
 
         <div className="mb-4 flex items-center justify-between border-t-2 border-dashed border-line pt-4">
-          <span className="text-small font-light">Total Price of your Cart</span>
+          <span className="text-small">Total Price of your Cart</span>
           <span className="text-body-lg font-bold">{formatPrice(total)}</span>
         </div>
         <button type="button" className="btn-cta w-full text-body" disabled={!lines.length || pending} onClick={checkout}>
@@ -237,11 +237,11 @@ export function MenuBrowser({ menu }: { menu: MenuEntry[] }) {
       <button
         type="button"
         onClick={() => setDrawerOpen(true)}
-        className={`fixed right-4 bottom-4 z-30 flex items-center gap-3 rounded-full bg-brand py-3 pr-5 pl-4 text-white shadow-xl transition-transform duration-300 ease-spring lg:hidden ${
+        className={`fixed right-4 bottom-4 z-30 flex items-center gap-3 rounded-full bg-primary py-3 pr-5 pl-4 text-white shadow-xl transition-transform duration-300 ease-spring lg:hidden ${
           count ? "translate-y-0" : "translate-y-24"
         }`}
       >
-        <span key={bump} className="grid size-7 animate-pop place-items-center rounded-full bg-white text-small font-bold text-brand">
+        <span key={bump} className="grid size-7 animate-pop place-items-center rounded-full bg-white text-small font-bold text-primary">
           {count}
         </span>
         View box · {formatPrice(total)}
@@ -263,8 +263,8 @@ function QtyStepper({
 }) {
   const size = small ? "size-7 text-small" : "size-9 text-body";
   return (
-    <div className="flex items-center gap-1 rounded-full border border-salmon p-0.5">
-      <button type="button" aria-label={`One less ${label}`} onClick={() => onChange(qty - 1)} className={`${size} grid place-items-center rounded-full transition-colors hover:bg-salmon-soft active:scale-90`}>
+    <div className="flex items-center gap-1 rounded-full border border-accent p-0.5">
+      <button type="button" aria-label={`One less ${label}`} onClick={() => onChange(qty - 1)} className={`${size} grid place-items-center rounded-full transition-colors hover:bg-accent-soft active:scale-90`}>
         −
       </button>
       <span key={qty} aria-live="polite" className="min-w-6 animate-pop text-center text-small font-bold">
@@ -275,7 +275,7 @@ function QtyStepper({
         aria-label={`One more ${label}`}
         onClick={() => onChange(qty + 1)}
         disabled={qty >= MAX_QTY}
-        className={`${size} grid place-items-center rounded-full transition-colors hover:bg-salmon-soft active:scale-90 disabled:opacity-30`}
+        className={`${size} grid place-items-center rounded-full transition-colors hover:bg-accent-soft active:scale-90 disabled:opacity-30`}
       >
         +
       </button>

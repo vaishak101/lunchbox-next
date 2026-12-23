@@ -51,7 +51,7 @@ export function Header({ user }: { user: NavUser }) {
         <Link href="/" className="group">
           <h1 className="text-[2rem] font-bold tracking-tight">
             Lunch{" "}
-            <span className="relative inline-block text-brand transition-transform duration-300 group-hover:-rotate-3">
+            <span className="relative inline-block text-primary transition-transform duration-300 group-hover:-rotate-3">
               Box
             </span>
           </h1>
@@ -85,7 +85,7 @@ export function Header({ user }: { user: NavUser }) {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className={`relative text-[1.25rem] text-black after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:origin-left after:bg-salmon after:transition-transform after:duration-300 hover:after:scale-x-100 ${
+                    className={`relative text-[1.25rem] text-black after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:origin-left after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 ${
                       active ? "after:scale-x-100" : "after:scale-x-0"
                     }`}
                   >

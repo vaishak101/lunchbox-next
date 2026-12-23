@@ -27,9 +27,9 @@ export default function AboutPage() {
     <section className="py-10 md:py-16">
       <div className="container-lb">
         <h1 className="mb-5 animate-fade-up text-h1 leading-[1.2] font-bold md:text-display">About Us</h1>
-        <p className="mb-12 max-w-3xl animate-fade-up text-body-lg leading-[1.4] font-light [animation-delay:80ms]">
+        <p className="mb-12 max-w-3xl animate-fade-up text-body-lg leading-[1.4] [animation-delay:80ms]">
           Lunch Box is a full-stack food-ordering app designed and developed by{" "}
-          <a href="https://vaishak101.netlify.app/" target="_blank" rel="noreferrer" className="font-bold text-brand hover:underline">
+          <a href="https://vaishak101.netlify.app/" target="_blank" rel="noreferrer" className="font-bold text-primary hover:underline">
             Vaishak Nair
           </a>
           . It started life as a MERN project and was rebuilt from scratch as a modern, serverless Next.js app.
@@ -40,8 +40,8 @@ export default function AboutPage() {
             <h2 className="mb-6 text-lead font-bold">What you can do</h2>
             <ul className="stagger space-y-3">
               {features.map((f, i) => (
-                <li key={f} style={{ "--i": i } as React.CSSProperties} className="flex gap-3 text-body font-light">
-                  <span className="mt-2 size-2 shrink-0 rounded-full bg-salmon" />
+                <li key={f} style={{ "--i": i } as React.CSSProperties} className="flex gap-3 text-body">
+                  <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" />
                   {f}
                 </li>
               ))}
@@ -54,7 +54,7 @@ export default function AboutPage() {
               {stack.map(([term, desc]) => (
                 <div key={term} className="border-b border-line pb-4 last:border-0 last:pb-0">
                   <dt className="text-body font-bold">{term}</dt>
-                  <dd className="text-small font-light">{desc}</dd>
+                  <dd className="text-small">{desc}</dd>
                 </div>
               ))}
             </dl>

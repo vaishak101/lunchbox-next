@@ -21,11 +21,11 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       description="Please enter following details to login:"
       aside={<DemoButtons />}
     >
-      {notice && <p className="mb-6 animate-fade-up rounded-card bg-salmon-soft p-4 text-small">{notice}</p>}
+      {notice && <p className="mb-6 animate-fade-up rounded-card bg-accent-soft p-4 text-small">{notice}</p>}
       <LoginForm role="user" />
-      <p className="mt-8 text-small font-light">
+      <p className="mt-8 text-small">
         New here?{" "}
-        <Link href="/signup" className="font-bold text-brand underline-offset-4 hover:underline">
+        <Link href="/signup" className="font-bold text-primary underline-offset-4 hover:underline">
           Create an account
         </Link>
       </p>

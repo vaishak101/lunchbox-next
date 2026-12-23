@@ -11,7 +11,7 @@ export function AddAdminForm({ isDemo }: { isDemo: boolean }) {
   return (
     <div className="max-w-xl">
       {isDemo && (
-        <p className="mb-6 rounded-card border border-dashed border-salmon p-4 text-small">
+        <p className="mb-6 rounded-card border border-dashed border-accent p-4 text-small">
           For security, the shared demo admin can&apos;t create real admin accounts. You can look at the form, but
           submitting it is blocked on the server.
         </p>

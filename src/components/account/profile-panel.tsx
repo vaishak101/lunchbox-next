@@ -21,8 +21,8 @@ export function ProfilePanel({ profile, role, extraTab }: { profile: Profile; ro
 
   return (
     <div className="grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)]">
-      <div className="animate-fade-up self-start rounded-pill bg-salmon-soft/50 p-6">
-        <div className="mb-4 grid size-20 place-items-center rounded-full border-[5px] border-black bg-white text-[2rem] font-bold">
+      <div className="animate-fade-up self-start rounded-pill bg-accent-soft/50 p-6">
+        <div className="mb-4 grid size-20 place-items-center rounded-full border-[5px] border-ink bg-white text-[2rem] font-bold">
           {profile.name.charAt(0).toUpperCase()}
         </div>
         <h2 className="text-lead leading-tight font-bold break-words">{profile.name}</h2>
@@ -43,8 +43,8 @@ export function ProfilePanel({ profile, role, extraTab }: { profile: Profile; ro
               type="button"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`rounded-[15px] border border-salmon px-4 py-2 text-small font-light transition-colors duration-300 ${
-                tab === t.id ? "bg-salmon" : "hover:bg-salmon-soft"
+              className={`rounded-[15px] border border-accent px-4 py-2 text-small transition-colors duration-300 ${
+                tab === t.id ? "bg-accent" : "hover:bg-accent-soft"
               }`}
             >
               {t.label}
@@ -53,7 +53,7 @@ export function ProfilePanel({ profile, role, extraTab }: { profile: Profile; ro
         </div>
 
         {profile.isDemo && tab !== "extra" && (
-          <p className="mb-6 animate-fade-in rounded-card border border-dashed border-salmon p-4 text-small">
+          <p className="mb-6 animate-fade-in rounded-card border border-dashed border-accent p-4 text-small">
             You&apos;re using a shared demo account, so these settings are locked. Sign up to try them out.
           </p>
         )}
@@ -72,7 +72,7 @@ export function ProfilePanel({ profile, role, extraTab }: { profile: Profile; ro
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs font-bold tracking-wide text-black/50 uppercase">{label}</dt>
+      <dt className="text-xs font-bold tracking-wide text-muted uppercase">{label}</dt>
       <dd className="break-words">{value}</dd>
     </div>
   );
@@ -114,10 +114,10 @@ function DeleteForm({ role }: { role: "user" | "admin" }) {
   const [state, action] = useActionState(deactivateAccount, {} as FormState);
   useActionToast(state);
   return (
-    <form action={action} noValidate className="max-w-xl space-y-6 rounded-pill border-2 border-red-200 p-6">
+    <form action={action} noValidate className="max-w-xl space-y-6 rounded-pill border-2 border-nonveg/30 p-6">
       <div>
-        <h3 className="mb-2 text-body-lg font-bold text-red-600">Delete your {role === "admin" ? "admin " : ""}profile</h3>
-        <p className="text-small font-light">
+        <h3 className="mb-2 text-body-lg font-bold text-nonveg">Delete your {role === "admin" ? "admin " : ""}profile</h3>
+        <p className="text-small">
           Your account will be deactivated and you&apos;ll be signed out. {role === "user" && "Your past orders stay in our records."}
         </p>
       </div>

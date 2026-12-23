@@ -39,7 +39,7 @@ export function MenuManager({ items }: { items: AdminMenuItem[] }) {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-page leading-tight font-bold">Manage Menu</h2>
-          <p className="text-body font-light">
+          <p className="text-body">
             {items.length} items · {items.filter((i) => !i.available).length} hidden
           </p>
         </div>
@@ -53,16 +53,16 @@ export function MenuManager({ items }: { items: AdminMenuItem[] }) {
           <li
             key={m.id}
             style={{ "--i": Math.min(i, 12) } as React.CSSProperties}
-            className={`list-card ${busyId === m.id ? "opacity-50" : ""} ${m.available ? "" : "bg-black/[0.02]"}`}
+            className={`list-card ${busyId === m.id ? "opacity-50" : ""} ${m.available ? "" : "bg-cream-deep/60"}`}
           >
             <div className="min-w-0">
               <div className="mb-1 flex flex-wrap items-center gap-2">
                 <VegMark veg={m.veg} />
-                <h3 className={`text-body-lg font-bold ${m.available ? "" : "text-black/40 line-through"}`}>{m.name}</h3>
-                <span className="rounded-full bg-salmon-soft px-2.5 py-0.5 text-xs">{CATEGORY_LABELS[m.category]}</span>
+                <h3 className={`text-body-lg font-bold ${m.available ? "" : "text-muted line-through"}`}>{m.name}</h3>
+                <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs">{CATEGORY_LABELS[m.category]}</span>
                 {!m.available && <span className="rounded-full bg-black/10 px-2.5 py-0.5 text-xs">Hidden</span>}
               </div>
-              <p className="text-small font-light">{m.description}</p>
+              <p className="text-small">{m.description}</p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">
               <p className="mr-2 text-body font-bold">{formatPrice(m.pricePaise)}</p>
@@ -143,7 +143,7 @@ function MenuItemForm({ item, onDone }: { item: AdminMenuItem | null; onDone: ()
 function Checkbox({ name, label, defaultChecked }: { name: string; label: string; defaultChecked: boolean }) {
   return (
     <label className="flex cursor-pointer items-center gap-2.5 text-body select-none">
-      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="size-5 accent-brand" />
+      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="size-5 accent-primary" />
       {label}
     </label>
   );

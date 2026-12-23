@@ -17,14 +17,14 @@ export default async function DashboardOrdersPage() {
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <h2 className="text-page font-bold">Your Orders!</h2>
         {orders.length > 0 && (
-          <p className="animate-fade-in text-body font-light">
+          <p className="animate-fade-in text-body">
             {orders.length} order{orders.length > 1 ? "s" : ""} · {formatPrice(spent)} total
           </p>
         )}
       </div>
       {orders.length === 0 ? (
         <div className="animate-fade-up py-16 text-center">
-          <p className="mb-6 text-body-lg font-light">You haven&apos;t ordered anything yet.</p>
+          <p className="mb-6 text-body-lg">You haven&apos;t ordered anything yet.</p>
           <Link href="/dashboard" className="btn-cta">
             Browse the menu
           </Link>

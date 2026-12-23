@@ -7,7 +7,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 export type Tab = { href: Route; label: string; exact?: boolean };
 
-/** Original pill tabs (salmon border, filled when active) with a sliding highlight. */
+/** Original pill tabs (accent border, filled when active) with a sliding highlight. */
 export function TabNav({ tabs }: { tabs: Tab[] }) {
   const pathname = usePathname();
   const listRef = useRef<HTMLUListElement>(null);
@@ -33,8 +33,8 @@ export function TabNav({ tabs }: { tabs: Tab[] }) {
             <Link
               href={t.href}
               aria-current={i === activeIndex ? "page" : undefined}
-              className={`block rounded-[15px] border border-salmon px-4 py-2.5 text-small font-light transition-colors duration-300 ${
-                i === activeIndex ? "" : "hover:bg-salmon-soft"
+              className={`block rounded-[15px] border border-accent px-4 py-2.5 text-small transition-colors duration-300 ${
+                i === activeIndex ? "" : "hover:bg-accent-soft"
               }`}
             >
               {t.label}
@@ -44,7 +44,7 @@ export function TabNav({ tabs }: { tabs: Tab[] }) {
         {indicator && (
           <li
             aria-hidden
-            className="absolute top-0 bottom-0 rounded-[15px] bg-salmon transition-[left,width] duration-500 ease-out-soft"
+            className="absolute top-0 bottom-0 rounded-[15px] bg-accent transition-[left,width] duration-500 ease-out-soft"
             style={{ left: indicator.left, width: indicator.width }}
           />
         )}

@@ -50,12 +50,12 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
               active === i ? "scale-110 opacity-100" : "scale-100 opacity-50"
             }`}
           >
-            <figure className="flex flex-col items-center rounded-pill border-[3px] border-line bg-white p-5 text-center">
-              <figcaption className="mb-2.5 text-body-lg leading-tight font-light">{t.name}</figcaption>
-              <div className="mb-7 w-[140px] overflow-hidden rounded-full border-[5px] border-black">
-                <Image src={t.photo} alt="" className="aspect-square w-full object-cover" sizes="140px" />
+            <figure className="flex flex-col items-center rounded-pill border border-line bg-surface p-7 text-center shadow-[0_20px_40px_-32px_rgb(31_42_31_/_0.5)]">
+              <figcaption className="order-2 mt-5 font-display text-body-lg font-semibold leading-tight">{t.name}</figcaption>
+              <div className="order-0 mb-5 w-[96px] overflow-hidden rounded-full ring-4 ring-accent-soft ring-offset-2 ring-offset-surface">
+                <Image src={t.photo} alt="" className="aspect-square w-full object-cover" sizes="96px" />
               </div>
-              <blockquote className="text-small leading-tight">“{t.quote}”</blockquote>
+              <blockquote className="order-1 text-body leading-relaxed text-muted">“{t.quote}”</blockquote>
             </figure>
           </li>
         ))}
@@ -71,7 +71,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
               type="button"
               aria-label={`Show testimonial from ${t.name}`}
               onClick={() => go(i)}
-              className={`h-2.5 rounded-full transition-all duration-300 ${active === i ? "w-7 bg-salmon" : "w-2.5 bg-line hover:bg-salmon/60"}`}
+              className={`h-2.5 rounded-full transition-all duration-300 ${active === i ? "w-7 bg-accent" : "w-2.5 bg-line hover:bg-accent/60"}`}
             />
           ))}
         </div>
@@ -88,7 +88,7 @@ function ArrowButton({ dir, disabled, onClick }: { dir: "prev" | "next"; disable
       onClick={onClick}
       disabled={disabled}
       aria-label={dir === "prev" ? "Previous testimonial" : "Next testimonial"}
-      className="grid size-11 place-items-center rounded-full border border-black transition-[transform,background-color,opacity] duration-200 hover:scale-110 hover:bg-salmon disabled:pointer-events-none disabled:opacity-30"
+      className="grid size-11 place-items-center rounded-full border border-ink transition-[transform,background-color,opacity] duration-200 hover:scale-110 hover:bg-accent disabled:pointer-events-none disabled:opacity-30"
     >
       <svg viewBox="0 0 30 30" className={`size-4 ${dir === "next" ? "rotate-180" : ""}`} aria-hidden>
         <path

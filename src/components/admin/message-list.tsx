@@ -12,7 +12,7 @@ export function MessageList({ messages }: { messages: Message[] }) {
   const [visible, removeOptimistic] = useOptimistic(messages, (list, id: number) => list.filter((m) => m.id !== id));
 
   if (visible.length === 0) {
-    return <p className="animate-fade-in py-16 text-center text-body font-light">Inbox zero. No messages right now.</p>;
+    return <p className="animate-fade-in py-16 text-center text-body">Inbox zero. No messages right now.</p>;
   }
 
   return (
@@ -22,10 +22,10 @@ export function MessageList({ messages }: { messages: Message[] }) {
           <div className="min-w-0 flex-1">
             <p className="mb-1 flex flex-wrap items-baseline gap-x-3 text-small">
               <span className="text-body font-bold">{m.name}</span>
-              <span className="font-light break-all text-black/60">{m.email}</span>
+              <span className="break-all text-muted">{m.email}</span>
             </p>
-            <p className="text-body font-light whitespace-pre-line">{m.message}</p>
-            <p className="mt-2 text-xs text-black/50">{m.date}</p>
+            <p className="text-body whitespace-pre-line">{m.message}</p>
+            <p className="mt-2 text-xs text-muted">{m.date}</p>
           </div>
           <button
             type="button"

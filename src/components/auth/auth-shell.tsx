@@ -15,7 +15,7 @@ export function AuthShell({
       <div className="container-lb grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="max-w-2xl">
           <h2 className="animate-fade-up text-page font-bold">{title}</h2>
-          <p className="mb-8 animate-fade-up text-body-lg font-light [animation-delay:80ms]">{description}</p>
+          <p className="mb-8 animate-fade-up text-body-lg [animation-delay:80ms]">{description}</p>
           <div className="animate-fade-up [animation-delay:160ms]">{children}</div>
         </div>
         {aside && <aside className="animate-fade-up [animation-delay:240ms] lg:mt-24">{aside}</aside>}

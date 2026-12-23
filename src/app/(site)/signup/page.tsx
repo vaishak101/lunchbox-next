@@ -14,16 +14,16 @@ export default function SignupPage() {
       aside={
         <div className="space-y-4">
           <DemoButtons only="user" />
-          <p className="px-2 text-small font-light">
+          <p className="px-2 text-small">
             This is a portfolio demo. Please don&apos;t use real personal details; accounts are cleared nightly.
           </p>
         </div>
       }
     >
       <SignupForm />
-      <p className="mt-8 text-small font-light">
+      <p className="mt-8 text-small">
         Already have an account?{" "}
-        <Link href="/login" className="font-bold text-brand underline-offset-4 hover:underline">
+        <Link href="/login" className="font-bold text-primary underline-offset-4 hover:underline">
           Log in
         </Link>
       </p>

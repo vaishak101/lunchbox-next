@@ -9,7 +9,7 @@ type Row = { name: string; qty: number; revenue: number };
  */
 export function TrendingChart({ rows, monthLabel }: { rows: Row[]; monthLabel: string }) {
   if (rows.length === 0) {
-    return <p className="py-10 text-center text-body font-light">No orders in {monthLabel} yet.</p>;
+    return <p className="py-10 text-center text-body">No orders in {monthLabel} yet.</p>;
   }
   const max = Math.max(...rows.map((r) => r.qty));
 
@@ -18,11 +18,11 @@ export function TrendingChart({ rows, monthLabel }: { rows: Row[]; monthLabel: s
       <figcaption className="mb-4 text-body-lg font-bold">Trending dishes · {monthLabel}</figcaption>
       <ol className="space-y-0.5" aria-hidden>
         {rows.map((r, i) => (
-          <li key={r.name} className="group relative grid grid-cols-[minmax(0,9rem)_1fr] items-center gap-3 rounded-md py-1.5 hover:bg-black/[0.03] sm:grid-cols-[minmax(0,12rem)_1fr]">
+          <li key={r.name} className="group relative grid grid-cols-[minmax(0,9rem)_1fr] items-center gap-3 rounded-md py-1.5 hover:bg-cream-deep/60 sm:grid-cols-[minmax(0,12rem)_1fr]">
             <span className="truncate text-right text-small">{r.name}</span>
             <span className="flex items-center gap-2">
               <span
-                className="h-5 origin-left animate-[bar-grow_0.9s_var(--ease-out-soft)_both] rounded-r-[4px] bg-slate"
+                className="h-5 origin-left animate-[bar-grow_0.9s_var(--ease-out-soft)_both] rounded-r-[4px] bg-accent"
                 style={{ width: `${(r.qty / max) * 85}%`, animationDelay: `${i * 70}ms` }}
               />
               <span className="text-small font-bold tabular-nums">{r.qty}</span>

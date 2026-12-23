@@ -51,7 +51,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
           {orders.length} order{orders.length === 1 ? "" : "s"} in {selected.label}
         </h3>
         {orders.length === 0 ? (
-          <p className="py-10 text-center text-body font-light">Nothing here yet.</p>
+          <p className="py-10 text-center text-body">Nothing here yet.</p>
         ) : (
           <ul key={selected.key} className="stagger space-y-2.5">
             {orders.map((o, i) => (
@@ -62,7 +62,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
                 customer={
                   <p className="mb-1 text-small">
                     <span className="font-bold">{o.customerName}</span>{" "}
-                    <span className="font-light text-black/60">
+                    <span className="text-muted">
                       {admin.isDemo && !o.customerIsDemo ? maskEmail(o.customerEmail) : o.customerEmail}
                     </span>
                   </p>

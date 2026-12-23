@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { DM_Sans, Fraunces } from "next/font/google";
 import { ViewTransition } from "react";
 import { ToastProvider } from "@/components/toast";
 import "./globals.css";
 
-const rubik = localFont({
-  src: [
-    { path: "./fonts/Rubik-Light.woff", weight: "300", style: "normal" },
-    { path: "./fonts/Rubik-Regular.woff", weight: "400", style: "normal" },
-    { path: "./fonts/Rubik-Bold.woff", weight: "700", style: "normal" },
-  ],
-  variable: "--font-rubik",
+// Self-hosted at build time by next/font: no request to Google from visitors.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  axes: ["opsz", "SOFT"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Lunch Box | Fresh food, delivered",
+    default: "Lunch Box | Homestyle lunches, delivered warm",
     template: "%s | Lunch Box",
   },
   description:
@@ -25,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={rubik.variable}>
+    <html lang="en" className={`${fraunces.variable} ${dmSans.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <ToastProvider>
           <ViewTransition>{children}</ViewTransition>

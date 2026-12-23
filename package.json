@@ -2,6 +2,7 @@
   "name": "lunchbox-next",
   "version": "2.0.0",
   "private": true,
+  "type": "module",
   "description": "Lunch Box: a full-stack food ordering demo (Next.js + Postgres) by Vaishak Nair",
   "packageManager": "pnpm@10.34.9",
   "engines": {
@@ -13,7 +14,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",

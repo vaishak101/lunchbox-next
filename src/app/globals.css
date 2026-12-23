@@ -1,33 +1,198 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
+/*
+ * Design tokens carried over from the original Lunch Box CSS.
+ * Original used html { font-size: 62.5% } (1rem = 10px); sizes below are the
+ * same pixel values expressed against the default 16px root.
+ */
+@theme {
+  --font-sans: var(--font-rubik), "Rubik", ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+  --color-brand: #551a8b;       /* .cta background */
+  --color-brand-dark: #3f1268;
+  --color-salmon: #fa8072;      /* tabs, modal borders, 404 link */
+  --color-salmon-soft: #fde4e0;
+  --color-slate: #6a5acd;       /* dashboard outlet border (slateblue) */
+  --color-line: #d3d3d3;        /* card / list borders */
+  --color-ink: #2a2a2a;         /* input text */
+  --color-veg: #9acd32;         /* yellowgreen "Veg" label */
+
+  --radius-card: 10px;
+  --radius-pill: 20px;
+  --radius-feature: 30px;
+
+  /* Original rem sizes (x10px) */
+  --text-display: 4rem;   /* 64px  .hero .title / .contact .title */
+  --text-display--line-height: 1.2;
+  --text-section: 3.375rem; /* 54px  section titles */
+  --text-section--line-height: 1.2;
+  --text-h1: 2.75rem;     /* 44px  login h1 */
+  --text-page: 2.625rem;  /* 42px  .title on auth/dashboard */
+  --text-lead: 2rem;      /* 32px  hero desc / feature card title */
+  --text-cta: 1.5rem;     /* 24px  .cta a */
+  --text-body-lg: 1.375rem; /* 22px */
+  --text-body: 1.125rem;  /* 18px  labels, inputs */
+  --text-small: 1rem;     /* 16px */
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-fade-up: fade-up 0.7s var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 0.5s ease both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pop: pop 0.35s var(--ease-spring);
+  --animate-scale-in: scale-in 0.3s var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-toast-in: toast-in 0.4s var(--ease-spring) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(-1.5deg); }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.94) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans font-normal text-black antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-salmon-soft);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-salmon);
+    outline-offset: 2px;
+  }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  /* 1200px container from the original */
+  .container-lb {
+    @apply mx-auto w-full max-w-[1200px] px-4;
+  }
+
+  /* .cta: purple pill button */
+  .btn-cta {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-brand px-8 py-3 text-cta text-white
+      shadow-[0_6px_20px_-8px_rgb(85_26_139_/_0.6)]
+      transition-[transform,box-shadow,background-color] duration-300 ease-out-soft
+      hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-[0_12px_28px_-10px_rgb(85_26_139_/_0.7)]
+      active:translate-y-0 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  /* Outline pill used for secondary actions (salmon border like the tabs) */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill border border-salmon px-5 py-2 text-small
+      transition-[background-color,transform] duration-200 hover:bg-salmon active:scale-[0.97]
+      disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill border border-red-500 px-5 py-2 text-small text-red-600
+      transition-[background-color,color,transform] duration-200 hover:bg-red-500 hover:text-white active:scale-[0.97]
+      disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  /* .field-wrap */
+  .field {
+    @apply flex flex-col;
+  }
+  .field label {
+    @apply mb-1.5 text-body leading-[1.4] font-light;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    @apply rounded-card border border-line bg-white p-2.5 text-body leading-[1.4] text-ink
+      transition-[border-color,box-shadow] duration-200
+      focus:border-salmon focus:shadow-[0_0_0_4px_var(--color-salmon-soft)] focus:outline-none;
+  }
+  .field textarea {
+    @apply min-h-[200px] resize-none;
+  }
+  .field .error-msg {
+    @apply mt-1.5 text-sm text-red-600 animate-fade-in;
+  }
+
+  /* List cards: 2px #d3d3d3 border, 10px radius */
+  .list-card {
+    @apply flex flex-col gap-4 rounded-card border-2 border-line bg-white p-5
+      transition-[border-color,box-shadow,transform] duration-300 ease-out-soft
+      hover:border-salmon/60 hover:shadow-[0_10px_30px_-18px_rgb(0_0_0_/_0.35)]
+      sm:flex-row sm:items-center sm:justify-between;
+  }
+
+  .skeleton {
+    @apply rounded-card bg-[linear-gradient(90deg,#eee_25%,#f7f7f7_37%,#eee_63%)] bg-[length:400%_100%] animate-shimmer;
+  }
+}
+
+/* Scroll reveal (driven by components/reveal.tsx) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered children: set --i on each child */
+.stagger > * {
+  animation: var(--animate-fade-up);
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Route cross-fade via React <ViewTransition> */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }

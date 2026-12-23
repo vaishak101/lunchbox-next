@@ -1,0 +1,31 @@
+# Supply-chain hardening for pnpm.
+# Docs: https://pnpm.io/settings
+
+# Only install package versions that have been public for at least 7 days
+# (in minutes). Most malicious releases are caught and unpublished well
+# within that window.
+minimumReleaseAge: 10080
+
+# Refuse to install a version whose publish trust level is lower than an
+# earlier version of the same package (e.g. a release that suddenly lacks
+# provenance after previous ones had it, a common sign of a hijacked account).
+trustPolicy: no-downgrade
+
+# Dependency lifecycle scripts (preinstall/install/postinstall) never run
+# unless the package is listed in onlyBuiltDependencies (none are).
+# strictDepBuilds asks pnpm to fail on unreviewed ones; CI also enforces this
+# with scripts/check-builds.mjs, because pnpm does not always raise it.
+strictDepBuilds: true
+
+# Reviewed and intentionally NOT run:
+# - esbuild: install.js only verifies the platform binary, which pnpm already
+#   installs as an optional dependency (@esbuild/<platform>).
+# - sharp: ships prebuilt binaries via @img/sharp-<platform>.
+ignoredBuiltDependencies:
+  - esbuild
+  - sharp
+
+# Force patched esbuild for drizzle-kit's legacy loader
+# (GHSA-67mh-4wv8-2f99, affects esbuild <=0.24.2 dev server).
+overrides:
+  "esbuild@<0.25.0": "0.25.12"

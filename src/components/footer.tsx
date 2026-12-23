@@ -19,28 +19,6 @@ export function Footer() {
               Vaishak Nair
             </a>
           </p>
-          {/* Required attribution for the CC BY-SA 4.0 hero photo */}
-          <p className="mt-1 text-xs">
-            Hero photo:{" "}
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Big_bahubali_thali.jpg"
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-2 hover:text-ink"
-            >
-              “Big bahubali thali”
-            </a>{" "}
-            by Maildeshraj,{" "}
-            <a
-              href="https://creativecommons.org/licenses/by-sa/4.0/"
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-2 hover:text-ink"
-            >
-              CC BY-SA 4.0
-            </a>
-            , via Wikimedia Commons
-          </p>
         </div>
       </div>
     </footer>

@@ -92,11 +92,11 @@ export default function HomePage() {
             <div className="absolute inset-[9%] animate-float overflow-hidden rounded-full shadow-[0_30px_60px_-20px_rgb(31_42_31_/_0.45)] ring-8 ring-surface">
               <Image
                 src={thali}
-                alt="An Indian thali: parathas, dal, curries, raita and gulab jamun"
+                alt="A thali with biryani, dal, curries, raita and gulab jamun, with a basket of rotis and puris"
                 priority
                 placeholder="blur"
                 sizes="(min-width: 768px) 380px, 75vw"
-                className="size-full scale-[1.06] object-cover"
+                className="size-full object-cover object-[50%_72%]"
               />
             </div>
             <span className="absolute top-[8%] -left-2 animate-fade-up rounded-full bg-surface px-4 py-2 text-small font-semibold shadow-[0_12px_30px_-12px_rgb(31_42_31_/_0.35)] [animation-delay:500ms] md:-left-6">

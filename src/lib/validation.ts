@@ -59,7 +59,14 @@ export const orderSchema = z.object({
 });
 
 export type FieldErrors = Record<string, string | undefined>;
-export type FormState = { ok?: boolean; message?: string; errors?: FieldErrors; values?: Record<string, string> };
+export type FormState = {
+  ok?: boolean;
+  message?: string;
+  errors?: FieldErrors;
+  values?: Record<string, string>;
+  /** Set on success so forms can reset themselves (used as a React key). */
+  at?: number;
+};
 
 /** First error message per field, for inline display. */
 export function fieldErrors(error: z.ZodError): FieldErrors {

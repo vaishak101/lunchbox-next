@@ -170,6 +170,11 @@
   transform: none;
 }
 
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 /* Staggered children: set --i on each child */
 .stagger > * {
   animation: var(--animate-fade-up);

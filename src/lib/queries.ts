@@ -3,9 +3,10 @@ import "server-only";
 import { asc, desc, eq, inArray } from "drizzle-orm";
 import { db, schema } from "@/db";
 
-export type OrderWithItems = schema.Order & { items: Pick<schema.OrderItem, "name" | "qty" | "unitPricePaise">[] };
+export type OrderItemSummary = Pick<schema.OrderItem, "name" | "qty" | "unitPricePaise">;
+export type OrderWithItems = schema.Order & { items: OrderItemSummary[] };
 
-async function attachItems<T extends schema.Order>(orders: T[]): Promise<(T & OrderWithItems)[]> {
+export async function attachItems<T extends { id: string }>(orders: T[]): Promise<(T & { items: OrderItemSummary[] })[]> {
   if (orders.length === 0) return [];
   const items = await db
     .select({
@@ -39,24 +40,5 @@ export async function getOrdersForUser(userId: string) {
     .where(eq(schema.orders.userId, userId))
     .orderBy(desc(schema.orders.createdAt))
     .limit(100);
-  return attachItems(orders);
-}
-
-export async function getAllOrders(limit = 200) {
-  const orders = await db
-    .select({
-      id: schema.orders.id,
-      userId: schema.orders.userId,
-      totalQty: schema.orders.totalQty,
-      totalPaise: schema.orders.totalPaise,
-      createdAt: schema.orders.createdAt,
-      customerName: schema.users.name,
-      customerEmail: schema.users.email,
-      customerIsDemo: schema.users.isDemo,
-    })
-    .from(schema.orders)
-    .innerJoin(schema.users, eq(schema.users.id, schema.orders.userId))
-    .orderBy(desc(schema.orders.createdAt))
-    .limit(limit);
   return attachItems(orders);
 }

@@ -9,21 +9,17 @@ export const metadata: Metadata = { title: "Sign up" };
 export default function SignupPage() {
   return (
     <AuthShell
-      title="Hello,"
-      description="Please enter following details to Signup:"
-      aside={
-        <div className="space-y-4">
-          <DemoButtons only="user" />
-          <p className="px-2 text-small">
-            This is a portfolio demo. Please don&apos;t use real personal details; accounts are cleared nightly.
-          </p>
-        </div>
-      }
+      title="Create your account"
+      description="It takes a minute. Your first box is waiting."
+      aside={<DemoButtons only="user" />}
     >
       <SignupForm />
+      <p className="mt-6 rounded-card bg-cream-deep/70 p-4 text-small text-muted">
+        This is a portfolio demo. Please don&apos;t use real personal details; accounts are cleared nightly.
+      </p>
       <p className="mt-8 text-small">
         Already have an account?{" "}
-        <Link href="/login" className="font-bold text-primary underline-offset-4 hover:underline">
+        <Link href="/login" className="font-semibold text-primary underline underline-offset-4">
           Log in
         </Link>
       </p>

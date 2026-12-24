@@ -9,9 +9,9 @@ type ToastApi = (message: string, kind?: ToastKind) => void;
 const ToastContext = createContext<ToastApi | null>(null);
 
 const kindStyles: Record<ToastKind, string> = {
-  success: "border-veg",
-  error: "border-nonveg",
-  info: "border-accent",
+  success: "bg-veg text-white",
+  error: "bg-nonveg text-white",
+  info: "bg-accent text-ink",
 };
 const kindIcon: Record<ToastKind, string> = { success: "✓", error: "!", info: "i" };
 
@@ -45,11 +45,11 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={t.id}
             role="status"
-            className={`pointer-events-auto flex w-full max-w-sm animate-toast-in items-center gap-3 rounded-card border-l-4 bg-white px-4 py-3 text-small shadow-[0_12px_32px_-12px_rgb(0_0_0_/_0.35)] ${kindStyles[t.kind]}`}
+            className="pointer-events-auto flex w-full max-w-sm animate-toast-in items-center gap-3 rounded-full bg-ink py-2.5 pr-4 pl-2.5 text-small text-cream shadow-[0_16px_36px_-14px_rgb(31_42_31_/_0.6)]"
           >
             <span
               aria-hidden
-              className="grid size-6 shrink-0 place-items-center rounded-full bg-black text-xs font-bold text-white"
+              className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold ${kindStyles[t.kind]}`}
             >
               {kindIcon[t.kind]}
             </span>

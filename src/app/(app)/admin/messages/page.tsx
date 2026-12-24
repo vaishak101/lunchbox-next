@@ -13,7 +13,7 @@ export default async function AdminMessagesPage() {
   const list = await messages();
   return (
     <div>
-      <h2 className="mb-5 text-page leading-tight font-bold">Manage Contact Messages</h2>
+      <h2 className="mb-5 text-[1.75rem] leading-tight font-semibold">Messages</h2>
       <MessageList
         messages={list.map((m) => ({
           id: m.id,

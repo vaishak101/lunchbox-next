@@ -11,11 +11,11 @@ export function MonthPicker({ value, months }: { value: string; months: { key: s
   return (
     <label className="flex items-center gap-3 text-small">
       {pending && <Spinner />}
-      <span className="font-light">Month</span>
+      <span className="text-muted">Month</span>
       <select
         value={value}
         onChange={(e) => startTransition(() => router.push(`${pathname}?month=${e.target.value}` as never, { scroll: false }))}
-        className="rounded-card border border-line bg-white px-3 py-2 text-small focus:border-accent focus:outline-none"
+        className="rounded-full border border-line bg-surface px-4 py-2.5 text-small font-semibold focus:border-primary focus:shadow-[0_0_0_4px_var(--color-primary-soft)] focus:outline-none"
       >
         {months.map((m) => (
           <option key={m.key} value={m.key}>

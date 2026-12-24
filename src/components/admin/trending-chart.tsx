@@ -3,7 +3,7 @@ import { formatPrice } from "@/lib/format";
 type Row = { name: string; qty: number; revenue: number };
 
 /**
- * Single-series horizontal bars (slateblue, validated against white).
+ * Single-series horizontal bars (saffron; contrast relief from value labels and the table).
  * ≤24px bars with a 4px rounded data end, value at the tip, hover tooltip,
  * and a screen-reader table carrying the same numbers.
  */
@@ -15,7 +15,7 @@ export function TrendingChart({ rows, monthLabel }: { rows: Row[]; monthLabel: s
 
   return (
     <figure>
-      <figcaption className="mb-4 text-body-lg font-bold">Trending dishes · {monthLabel}</figcaption>
+      <figcaption className="mb-5 font-display text-[1.35rem] font-semibold">Trending dishes · {monthLabel}</figcaption>
       <ol className="space-y-0.5" aria-hidden>
         {rows.map((r, i) => (
           <li key={r.name} className="group relative grid grid-cols-[minmax(0,9rem)_1fr] items-center gap-3 rounded-md py-1.5 hover:bg-cream-deep/60 sm:grid-cols-[minmax(0,12rem)_1fr]">
@@ -28,7 +28,7 @@ export function TrendingChart({ rows, monthLabel }: { rows: Row[]; monthLabel: s
               <span className="text-small font-bold tabular-nums">{r.qty}</span>
             </span>
             {/* Hover tooltip */}
-            <span className="pointer-events-none absolute -top-9 left-1/2 z-10 translate-y-1 rounded-card bg-black px-3 py-1.5 text-xs whitespace-nowrap text-white opacity-0 shadow-lg transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+            <span className="pointer-events-none absolute -top-9 left-1/2 z-10 translate-y-1 rounded-full bg-ink px-3 py-1.5 text-xs whitespace-nowrap text-cream opacity-0 shadow-lg transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
               {r.name}: {r.qty} ordered · {formatPrice(r.revenue)}
             </span>
           </li>

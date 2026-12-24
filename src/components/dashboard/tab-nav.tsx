@@ -7,7 +7,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 export type Tab = { href: Route; label: string; exact?: boolean };
 
-/** Original pill tabs (accent border, filled when active) with a sliding highlight. */
+/** Segmented control with a sliding green pill behind the active tab. */
 export function TabNav({ tabs }: { tabs: Tab[] }) {
   const pathname = usePathname();
   const listRef = useRef<HTMLUListElement>(null);
@@ -17,7 +17,7 @@ export function TabNav({ tabs }: { tabs: Tab[] }) {
 
   useLayoutEffect(() => {
     const measure = () => {
-      const el = listRef.current?.children[activeIndex] as HTMLElement | undefined;
+      const el = listRef.current?.querySelectorAll("a")[activeIndex]?.parentElement ?? undefined;
       setIndicator(el ? { left: el.offsetLeft, width: el.offsetWidth } : null);
     };
     measure();
@@ -26,28 +26,28 @@ export function TabNav({ tabs }: { tabs: Tab[] }) {
   }, [activeIndex]);
 
   return (
-    <nav aria-label="Dashboard sections" className="-mx-4 mb-5 overflow-x-auto px-4 [scrollbar-width:none]">
-      <ul ref={listRef} className="relative flex min-w-max gap-3">
+    <nav aria-label="Dashboard sections" className="-mx-5 max-w-[calc(100%+2.5rem)] overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:max-w-full md:px-0">
+      <ul ref={listRef} className="relative flex w-max gap-1 rounded-full border border-line bg-surface p-1 shadow-[0_10px_30px_-24px_rgb(31_42_31_/_0.6)]">
+        {indicator && (
+          <li
+            aria-hidden
+            className="absolute top-1 bottom-1 rounded-full bg-primary shadow-[0_8px_18px_-10px_rgb(31_77_58_/_0.9)] transition-[left,width] duration-500 ease-out-soft"
+            style={{ left: indicator.left, width: indicator.width }}
+          />
+        )}
         {tabs.map((t, i) => (
           <li key={t.href} className="relative z-10">
             <Link
               href={t.href}
               aria-current={i === activeIndex ? "page" : undefined}
-              className={`block rounded-[15px] border border-accent px-4 py-2.5 text-small transition-colors duration-300 ${
-                i === activeIndex ? "" : "hover:bg-accent-soft"
+              className={`block rounded-full px-5 py-2.5 text-small font-semibold whitespace-nowrap transition-colors duration-300 ${
+                i === activeIndex ? "text-white" : "text-muted hover:text-ink"
               }`}
             >
               {t.label}
             </Link>
           </li>
         ))}
-        {indicator && (
-          <li
-            aria-hidden
-            className="absolute top-0 bottom-0 rounded-[15px] bg-accent transition-[left,width] duration-500 ease-out-soft"
-            style={{ left: indicator.left, width: indicator.width }}
-          />
-        )}
       </ul>
     </nav>
   );

@@ -17,15 +17,15 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const notice = sp.reset ? notices.reset : typeof sp.error === "string" ? notices[sp.error] : undefined;
   return (
     <AuthShell
-      title="Hello,"
-      description="Please enter following details to login:"
+      title="Welcome back"
+      description="Log in to fill your box and see your past orders."
       aside={<DemoButtons />}
     >
       {notice && <p className="mb-6 animate-fade-up rounded-card bg-accent-soft p-4 text-small">{notice}</p>}
       <LoginForm role="user" />
       <p className="mt-8 text-small">
         New here?{" "}
-        <Link href="/signup" className="font-bold text-primary underline-offset-4 hover:underline">
+        <Link href="/signup" className="font-semibold text-primary underline underline-offset-4">
           Create an account
         </Link>
       </p>

@@ -9,7 +9,7 @@ export default async function AdminLoginPage({ searchParams }: PageProps<"/admin
   const { reset } = await searchParams;
   return (
     <AuthShell
-      title="Welcome Admin"
+      title="Kitchen admin"
       description="Sign in to manage the menu, orders and customers."
       aside={<DemoButtons only="admin" />}
     >

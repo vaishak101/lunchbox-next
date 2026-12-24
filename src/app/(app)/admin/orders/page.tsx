@@ -36,32 +36,32 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="text-page leading-tight font-bold">View All Orders</h2>
+        <h2 className="text-[1.75rem] leading-tight font-semibold">Orders</h2>
         <MonthPicker value={selected.key} months={months} />
       </div>
 
       <StatTiles current={stats} previous={prevStats} previousLabel={prevLabel} />
 
-      <div className="rounded-pill border-2 border-line p-5 md:p-6">
+      <div className="rounded-[28px] border border-line bg-surface p-6 md:p-8">
         <TrendingChart rows={trending} monthLabel={selected.label} />
       </div>
 
       <section>
-        <h3 className="mb-3 text-body-lg font-bold">
+        <h3 className="mb-4 font-display text-[1.35rem] font-semibold">
           {orders.length} order{orders.length === 1 ? "" : "s"} in {selected.label}
         </h3>
         {orders.length === 0 ? (
-          <p className="py-10 text-center text-body">Nothing here yet.</p>
+          <p className="rounded-[28px] border border-line bg-surface py-12 text-center text-body text-muted">No orders this month yet.</p>
         ) : (
-          <ul key={selected.key} className="stagger space-y-2.5">
+          <ul key={selected.key} className="stagger space-y-3">
             {orders.map((o, i) => (
               <OrderCard
                 key={o.id}
                 order={o}
                 index={i}
                 customer={
-                  <p className="mb-1 text-small">
-                    <span className="font-bold">{o.customerName}</span>{" "}
+                  <p className="mb-2 text-small">
+                    <span className="font-semibold">{o.customerName}</span>{" "}
                     <span className="text-muted">
                       {admin.isDemo && !o.customerIsDemo ? maskEmail(o.customerEmail) : o.customerEmail}
                     </span>

@@ -3,9 +3,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Native <dialog> (focus trap, Esc to close) styled like the original
- * .menu-edit-modal: white card, 3px accent border, round close button
- * sitting off the top-right corner.
+ * Native <dialog> (focus trap, Esc to close): white card with a round
+ * close button in the top-right corner.
  */
 export function Modal({
   open,
@@ -33,10 +32,10 @@ export function Modal({
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-labelledby="modal-title"
-      className="m-auto w-[min(540px,calc(100vw-2.5rem))] overflow-visible bg-transparent p-0 backdrop:bg-black/40 backdrop:backdrop-blur-[3px] open:animate-scale-in"
+      className="m-auto w-[min(540px,calc(100vw-2.5rem))] overflow-visible bg-transparent p-0 backdrop:bg-ink/45 backdrop:backdrop-blur-[3px] open:animate-scale-in"
     >
-      <div className="relative max-h-[85dvh] overflow-y-auto rounded-card border-[3px] border-accent bg-white p-6">
-        <h2 id="modal-title" className="mb-5 pr-8 text-lead font-bold">
+      <div className="relative max-h-[85dvh] overflow-y-auto rounded-[28px] bg-surface p-6 shadow-[0_40px_80px_-30px_rgb(31_42_31_/_0.6)] sm:p-8">
+        <h2 id="modal-title" className="mb-6 pr-10 text-[1.5rem] leading-tight font-semibold">
           {title}
         </h2>
         {children}
@@ -45,7 +44,7 @@ export function Modal({
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute -top-4 -right-4 grid size-9 place-items-center rounded-full border border-ink bg-white text-xl leading-none transition-transform duration-300 ease-spring hover:rotate-90 hover:bg-accent sm:-top-5 sm:-right-5"
+        className="absolute top-4 right-4 grid size-9 place-items-center rounded-full bg-cream-deep text-xl leading-none transition-[transform,background-color] duration-300 ease-spring hover:rotate-90 hover:bg-accent-soft sm:top-5 sm:right-5"
       >
         ×
       </button>

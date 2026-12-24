@@ -1,11 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useState, useTransition } from "react";
 import { placeOrder } from "@/actions/orders";
 import { Spinner } from "@/components/form";
 import { useToast } from "@/components/toast";
 import { CATEGORY_LABELS, formatPrice } from "@/lib/format";
+import { TiffinArt } from "@/components/home/feature-art";
+import { CATEGORY_PHOTOS, PHOTO_CREDITS } from "@/lib/menu-photos";
 import { VegMark } from "./veg-mark";
 
 export type MenuEntry = {
@@ -93,143 +96,243 @@ export function MenuBrowser({ menu }: { menu: MenuEntry[] }) {
       }
     });
 
-  const categories = ["all", ...(Object.keys(CATEGORY_LABELS) as MenuEntry["category"][])] as const;
+  const categoryKeys = Object.keys(CATEGORY_LABELS) as MenuEntry["category"][];
+  const countIn = (c: MenuEntry["category"] | "all") =>
+    menu.filter((m) => (c === "all" || m.category === c) && (!vegOnly || m.veg)).length;
+  const groups = categoryKeys
+    .map((c) => ({ key: c, items: visible.filter((m) => m.category === c) }))
+    .filter((g) => g.items.length > 0);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <div>
-        {/* Filters */}
-        <div className="mb-5 flex flex-col gap-4">
-          <div className="flex flex-wrap items-center gap-3">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="min-w-0">
+        {/* Category tiles */}
+        <div
+          role="group"
+          aria-label="Categories"
+          className="-mx-1 mb-6 flex snap-x gap-3 overflow-x-auto px-1 pt-1 pb-2 [scrollbar-width:none] sm:grid sm:grid-cols-6 sm:overflow-visible"
+        >
+          {(["all", ...categoryKeys] as const).map((c) => {
+            const active = category === c;
+            return (
+              <button
+                key={c}
+                type="button"
+                onClick={(e) => {
+                  setCategory(c);
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+                }}
+                aria-pressed={active}
+                className={`group relative aspect-[4/5] w-28 shrink-0 snap-start overflow-hidden rounded-card text-left transition-[box-shadow,transform] duration-300 ease-out-soft sm:w-auto ${
+                  active
+                    ? "shadow-[0_0_0_3px_var(--color-cream),0_0_0_6px_var(--color-primary)]"
+                    : "hover:-translate-y-0.5"
+                }`}
+              >
+                <Image
+                  src={CATEGORY_PHOTOS[c]}
+                  alt=""
+                  placeholder="blur"
+                  sizes="(min-width: 640px) 160px, 112px"
+                  className={`absolute inset-0 size-full object-cover transition-transform duration-700 ease-out-soft ${
+                    active ? "scale-110" : "group-hover:scale-105"
+                  }`}
+                />
+                <span
+                  className={`absolute inset-0 bg-gradient-to-t transition-opacity duration-300 ${
+                    active ? "from-primary-dark/95 via-primary-dark/40" : "from-ink/85 via-ink/25"
+                  } to-transparent`}
+                  aria-hidden
+                />
+                <span className="absolute inset-x-0 bottom-0 p-3 text-white">
+                  <span className="block font-display text-[1.05rem] leading-tight font-semibold">
+                    {c === "all" ? "All dishes" : CATEGORY_LABELS[c]}
+                  </span>
+                  <span className="text-xs text-white/80">{countIn(c)} dishes</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Search + veg filter */}
+        <div className="mb-8 flex flex-wrap items-center gap-3">
+          <label className="relative min-w-0 flex-1">
+            <span className="sr-only">Search dishes</span>
+            <svg viewBox="0 0 20 20" aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted">
+              <circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" strokeWidth="2" />
+              <path d="M13 13l5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search dishes…"
-              aria-label="Search dishes"
-              className="min-w-0 flex-1 rounded-card border border-line px-4 py-2.5 text-body transition-[border-color,box-shadow] focus:border-accent focus:shadow-[0_0_0_4px_var(--color-accent-soft)] focus:outline-none"
+              placeholder="Search biryani, paneer, naan…"
+              className="w-full rounded-full border border-line bg-surface py-3 pr-4 pl-11 text-body transition-[border-color,box-shadow] focus:border-primary focus:shadow-[0_0_0_4px_var(--color-primary-soft)] focus:outline-none"
             />
-            <label className="flex cursor-pointer items-center gap-2 text-small select-none">
-              <span
-                className={`relative h-6 w-11 rounded-full transition-colors duration-300 ${vegOnly ? "bg-green-600" : "bg-line"}`}
-              >
-                <input
-                  type="checkbox"
-                  className="peer sr-only"
-                  checked={vegOnly}
-                  onChange={(e) => setVegOnly(e.target.checked)}
-                />
-                <span
-                  className={`absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform duration-300 ease-spring ${
-                    vegOnly ? "translate-x-5" : ""
-                  }`}
-                />
-              </span>
-              Veg only
-            </label>
-          </div>
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
-            {categories.map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => setCategory(c)}
-                aria-pressed={category === c}
-                className={`shrink-0 rounded-full border px-4 py-1.5 text-small transition-all duration-300 ${
-                  category === c
-                    ? "border-primary bg-primary text-white shadow-[0_6px_16px_-8px_rgb(85_26_139_/_0.7)]"
-                    : "border-line hover:border-primary/50"
-                }`}
-              >
-                {c === "all" ? "All" : CATEGORY_LABELS[c]}
-              </button>
-            ))}
-          </div>
+          </label>
+          <button
+            type="button"
+            onClick={() => setVegOnly((v) => !v)}
+            aria-pressed={vegOnly}
+            className={`flex items-center gap-2 rounded-full border px-4 py-3 text-small font-semibold transition-colors duration-300 ${
+              vegOnly ? "border-veg bg-veg text-white" : "border-line bg-surface hover:border-veg/60"
+            }`}
+          >
+            <VegMark veg className={vegOnly ? "bg-white" : ""} />
+            Veg only
+          </button>
         </div>
 
-        {/* Items: original .menu-wrap li */}
-        {visible.length === 0 ? (
-          <p className="animate-fade-in py-16 text-center text-body">No dishes match your filters.</p>
+        {/* Dishes grouped by category */}
+        {groups.length === 0 ? (
+          <div className="animate-fade-in py-16 text-center">
+            <p className="mb-4 text-body-lg">No dishes match your filters.</p>
+            <button
+              type="button"
+              className="btn-outline"
+              onClick={() => {
+                setQuery("");
+                setVegOnly(false);
+                setCategory("all");
+              }}
+            >
+              Clear filters
+            </button>
+          </div>
         ) : (
-          <ul key={`${category}-${vegOnly}`} className="stagger space-y-2.5">
-            {visible.map((m, i) => (
-              <li key={m.id} style={{ "--i": Math.min(i, 12) } as React.CSSProperties} className="list-card">
-                <div className="min-w-0">
-                  <div className="mb-1 flex items-center gap-2">
-                    <VegMark veg={m.veg} />
-                    <h2 className="text-body-lg font-bold">{m.name}</h2>
-                  </div>
-                  <p className="text-body">{m.description}</p>
-                </div>
-                <div className="flex shrink-0 items-center gap-4 sm:flex-col sm:items-end sm:gap-1.5">
-                  <p className="text-body font-bold">{formatPrice(m.pricePaise)}</p>
-                  {cart[m.id] ? (
-                    <QtyStepper qty={cart[m.id]!} onChange={(q) => setQty(m.id, q)} label={m.name} />
-                  ) : (
-                    <button type="button" className="btn-outline" onClick={() => add(m)}>
-                      Add to Cart
-                    </button>
-                  )}
-                </div>
-              </li>
+          <div key={`${category}-${vegOnly}`} className="space-y-10">
+            {groups.map((g) => (
+              <section key={g.key} aria-labelledby={`cat-${g.key}`} className="animate-fade-up">
+                <header className="mb-4 flex items-center gap-3">
+                  <Image
+                    src={CATEGORY_PHOTOS[g.key]}
+                    alt=""
+                    sizes="44px"
+                    className="size-11 rounded-full object-cover ring-2 ring-accent-soft"
+                  />
+                  <h2 id={`cat-${g.key}`} className="text-[1.6rem] leading-none font-semibold">
+                    {CATEGORY_LABELS[g.key]}
+                  </h2>
+                  <span className="mt-1 text-small text-muted">{g.items.length}</span>
+                  <span className="mt-1 h-px flex-1 bg-line" aria-hidden />
+                </header>
+                <ul className="stagger grid gap-4 sm:grid-cols-2">
+                  {g.items.map((m, i) => {
+                    const qty = cart[m.id];
+                    return (
+                      <li
+                        key={m.id}
+                        style={{ "--i": Math.min(i, 12) } as React.CSSProperties}
+                        className={`flex flex-col rounded-pill border bg-surface p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-28px_rgb(31_42_31_/_0.5)] ${
+                          qty ? "border-primary/40 shadow-[inset_0_0_0_1px_var(--color-primary-soft)]" : "border-line"
+                        }`}
+                      >
+                        <div className="mb-2 flex items-center justify-between gap-3">
+                          <VegMark veg={m.veg} />
+                          {qty ? (
+                            <span className="animate-fade-in rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
+                              In your box
+                            </span>
+                          ) : null}
+                        </div>
+                        <h3 className="mb-1.5 text-[1.2rem] leading-snug font-semibold">{m.name}</h3>
+                        <p className="mb-5 line-clamp-2 text-small text-muted">{m.description}</p>
+                        <div className="mt-auto flex items-center justify-between gap-3">
+                          <p className="font-display text-lead font-semibold">{formatPrice(m.pricePaise)}</p>
+                          {qty ? (
+                            <QtyStepper qty={qty} onChange={(q) => setQty(m.id, q)} label={m.name} />
+                          ) : (
+                            <button
+                              type="button"
+                              className="btn-cta px-4 py-2 text-small shadow-none"
+                              onClick={() => add(m)}
+                            >
+                              Add <span aria-hidden>+</span>
+                            </button>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
         )}
+
+        <p className="mt-12 text-xs text-muted">
+          Category photos via Wikimedia Commons:{" "}
+          {PHOTO_CREDITS.map((c, i) => (
+            <span key={c.url}>
+              {i > 0 && " · "}
+              <a href={c.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">
+                {c.what}
+              </a>{" "}
+              by {c.by} ({c.license})
+            </span>
+          ))}
+        </p>
       </div>
 
       {/* Cart: sticky panel on desktop, slide-up drawer on mobile */}
       <div
-        className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-ink/40 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${
           drawerOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={() => setDrawerOpen(false)}
         aria-hidden
       />
       <aside
-        aria-label="Your cart"
-        className={`fixed inset-x-0 bottom-0 z-50 max-h-[80dvh] overflow-y-auto rounded-t-[24px] border-t-4 border-accent bg-white p-5 transition-transform duration-500 ease-out-soft lg:sticky lg:top-24 lg:z-auto lg:max-h-[calc(100dvh-8rem)] lg:translate-y-0 lg:self-start lg:rounded-pill lg:border-[3px] ${
+        aria-label="Your box"
+        className={`fixed inset-x-0 bottom-0 z-50 max-h-[80dvh] overflow-y-auto rounded-t-[28px] bg-surface p-6 shadow-[0_-20px_50px_-20px_rgb(31_42_31_/_0.4)] transition-transform duration-500 ease-out-soft lg:sticky lg:top-24 lg:z-auto lg:max-h-[calc(100dvh-8rem)] lg:translate-y-0 lg:self-start lg:rounded-pill lg:border lg:border-line lg:shadow-[0_24px_50px_-36px_rgb(31_42_31_/_0.5)] ${
           drawerOpen ? "translate-y-0" : "translate-y-full"
         }`}
       >
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-body-lg font-bold">Your Box</h2>
-          <span key={bump} className="grid h-7 min-w-7 animate-pop place-items-center rounded-full bg-primary px-2 text-small font-bold text-white">
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="text-[1.5rem] leading-none font-semibold">Your box</h2>
+          <span
+            key={bump}
+            className="grid h-7 min-w-7 animate-pop place-items-center rounded-full bg-accent px-2 text-small font-bold text-ink"
+          >
             {count}
           </span>
         </div>
 
         {lines.length === 0 ? (
-          <p className="py-8 text-center text-small">Your box is empty. Add something tasty!</p>
+          <div className="flex flex-col items-center py-4 text-center">
+            <div className="mb-3 size-28">
+              <TiffinArt />
+            </div>
+            <p className="text-small text-muted">Your box is empty. Pick something tasty from the menu.</p>
+          </div>
         ) : (
           <ul className="mb-4 space-y-3">
             {lines.map(({ item, qty }) => (
-              <li key={item.id} className="animate-fade-up border-b border-line pb-3 last:border-0">
-                <div className="mb-2 flex items-start justify-between gap-3">
-                  <p className="text-small font-bold">{item.name}</p>
-                  <p className="text-small whitespace-nowrap">{formatPrice(item.pricePaise * qty)}</p>
+              <li key={item.id} className="flex animate-fade-up items-center gap-3 border-b border-line pb-3 last:border-0">
+                <Image
+                  src={CATEGORY_PHOTOS[item.category]}
+                  alt=""
+                  sizes="40px"
+                  className="size-10 shrink-0 rounded-full object-cover"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-small font-semibold">{item.name}</p>
+                  <p className="text-xs text-muted">{formatPrice(item.pricePaise * qty)}</p>
                 </div>
-                <div className="flex items-center justify-between">
-                  <QtyStepper qty={qty} onChange={(q) => setQty(item.id, q)} label={item.name} small />
-                  <button
-                    type="button"
-                    onClick={() => setQty(item.id, 0)}
-                    className="text-xs text-nonveg underline-offset-2 hover:underline"
-                  >
-                    Remove
-                  </button>
-                </div>
+                <QtyStepper qty={qty} onChange={(q) => setQty(item.id, q)} label={item.name} small />
               </li>
             ))}
           </ul>
         )}
 
-        <div className="mb-4 flex items-center justify-between border-t-2 border-dashed border-line pt-4">
-          <span className="text-small">Total Price of your Cart</span>
-          <span className="text-body-lg font-bold">{formatPrice(total)}</span>
+        <div className="mt-2 mb-5 flex items-baseline justify-between border-t border-dashed border-line pt-4">
+          <span className="text-small text-muted">Total</span>
+          <span className="font-display text-[1.6rem] leading-none font-semibold">{formatPrice(total)}</span>
         </div>
-        <button type="button" className="btn-cta w-full text-body" disabled={!lines.length || pending} onClick={checkout}>
+        <button type="button" className="btn-cta w-full" disabled={!lines.length || pending} onClick={checkout}>
           {pending && <Spinner />}
-          {pending ? "Placing order…" : "Order"}
+          {pending ? "Placing order…" : lines.length ? `Place order · ${formatPrice(total)}` : "Place order"}
         </button>
       </aside>
 
@@ -237,11 +340,11 @@ export function MenuBrowser({ menu }: { menu: MenuEntry[] }) {
       <button
         type="button"
         onClick={() => setDrawerOpen(true)}
-        className={`fixed right-4 bottom-4 z-30 flex items-center gap-3 rounded-full bg-primary py-3 pr-5 pl-4 text-white shadow-xl transition-transform duration-300 ease-spring lg:hidden ${
+        className={`fixed right-4 bottom-4 z-30 flex items-center gap-3 rounded-full bg-primary py-3 pr-5 pl-3 font-semibold text-white shadow-xl transition-transform duration-300 ease-spring lg:hidden ${
           count ? "translate-y-0" : "translate-y-24"
         }`}
       >
-        <span key={bump} className="grid size-7 animate-pop place-items-center rounded-full bg-white text-small font-bold text-primary">
+        <span key={bump} className="grid size-8 animate-pop place-items-center rounded-full bg-accent text-small font-bold text-ink">
           {count}
         </span>
         View box · {formatPrice(total)}
@@ -263,8 +366,8 @@ function QtyStepper({
 }) {
   const size = small ? "size-7 text-small" : "size-9 text-body";
   return (
-    <div className="flex items-center gap-1 rounded-full border border-accent p-0.5">
-      <button type="button" aria-label={`One less ${label}`} onClick={() => onChange(qty - 1)} className={`${size} grid place-items-center rounded-full transition-colors hover:bg-accent-soft active:scale-90`}>
+    <div className="flex items-center gap-1 rounded-full bg-primary p-0.5 text-white">
+      <button type="button" aria-label={`One less ${label}`} onClick={() => onChange(qty - 1)} className={`${size} grid place-items-center rounded-full transition-colors hover:bg-white/15 active:scale-90`}>
         −
       </button>
       <span key={qty} aria-live="polite" className="min-w-6 animate-pop text-center text-small font-bold">
@@ -275,7 +378,7 @@ function QtyStepper({
         aria-label={`One more ${label}`}
         onClick={() => onChange(qty + 1)}
         disabled={qty >= MAX_QTY}
-        className={`${size} grid place-items-center rounded-full transition-colors hover:bg-accent-soft active:scale-90 disabled:opacity-30`}
+        className={`${size} grid place-items-center rounded-full transition-colors hover:bg-white/15 active:scale-90 disabled:opacity-30`}
       >
         +
       </button>

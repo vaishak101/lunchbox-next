@@ -6,51 +6,86 @@ import { useEffect, useRef, useState } from "react";
 export type Testimonial = { name: string; quote: string; photo: StaticImageData };
 
 /**
- * CSS scroll-snap carousel replacing react-slick, keeping the original look:
- * centred card scaled up (1.1), neighbours faded to 50%.
+ * Scroll-snap carousel: the card nearest the centre of the track is active
+ * (scaled up, full opacity); arrows and dots scroll a card to the centre.
  */
 export function Testimonials({ items }: { items: Testimonial[] }) {
   const track = useRef<HTMLUListElement>(null);
+  const cards = useRef<(HTMLLIElement | null)[]>([]);
   const [active, setActive] = useState(0);
 
+  // Active = the card whose centre is closest to the track's centre.
   useEffect(() => {
     const root = track.current;
     if (!root) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index));
-        }
-      },
-      { root, threshold: 0.6 },
-    );
-    root.querySelectorAll("li").forEach((li) => io.observe(li));
-    return () => io.disconnect();
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const mid = root.scrollLeft + root.clientWidth / 2;
+        let best = 0;
+        let bestDist = Infinity;
+        cards.current.forEach((el, i) => {
+          if (!el) return;
+          const dist = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        });
+        setActive(best);
+      });
+    };
+    update();
+    root.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      root.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   const go = (index: number) => {
-    const clamped = Math.max(0, Math.min(items.length - 1, index));
-    track.current?.children[clamped]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    const root = track.current;
+    const el = cards.current[Math.max(0, Math.min(items.length - 1, index))];
+    if (!root || !el) return;
+    root.scrollTo({ left: el.offsetLeft + el.offsetWidth / 2 - root.clientWidth / 2, behavior: "smooth" });
   };
 
   return (
     <div className="relative">
       <ul
         ref={track}
-        className="flex snap-x snap-mandatory gap-0 overflow-x-auto scroll-smooth py-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          go(e.key === "ArrowRight" ? active + 1 : active - 1);
+        }}
+        // Side padding lets the first and last cards reach the centre.
+        style={{ paddingInline: "calc(50% - min(250px, 45vw))" }}
+        className="relative flex snap-x snap-mandatory overflow-x-auto py-10 [scrollbar-width:none] focus-visible:outline-offset-4 [&::-webkit-scrollbar]:hidden"
         aria-label="Customer testimonials"
       >
-        {/* Spacers let the first and last cards reach the centre */}
-        <li aria-hidden className="w-[calc(50%-min(250px,45vw))] shrink-0" data-index={-1} />
         {items.map((t, i) => (
           <li
             key={t.name}
-            data-index={i}
-            className={`w-[min(500px,90vw)] shrink-0 snap-center px-5 transition-[opacity,transform] duration-500 ease-in-out ${
-              active === i ? "scale-110 opacity-100" : "scale-100 opacity-50"
+            ref={(el) => {
+              cards.current[i] = el;
+            }}
+            aria-current={active === i ? "true" : undefined}
+            className={`w-[min(500px,90vw)] shrink-0 snap-center px-5 transition-[opacity,transform] duration-500 ease-out-soft ${
+              active === i ? "z-10 scale-105 opacity-100" : "scale-95 opacity-45"
             }`}
           >
-            <figure className="flex flex-col items-center rounded-pill border border-line bg-surface p-7 text-center shadow-[0_20px_40px_-32px_rgb(31_42_31_/_0.5)]">
+            <figure
+              className={`flex flex-col items-center rounded-pill border bg-surface p-7 text-center transition-shadow duration-500 ${
+                active === i
+                  ? "border-accent/40 shadow-[0_30px_60px_-34px_rgb(31_42_31_/_0.55)]"
+                  : "border-line shadow-none"
+              }`}
+            >
               <figcaption className="order-2 mt-5 font-display text-body-lg font-semibold leading-tight">{t.name}</figcaption>
               <div className="order-0 mb-5 w-[96px] overflow-hidden rounded-full ring-4 ring-accent-soft ring-offset-2 ring-offset-surface">
                 <Image src={t.photo} alt="" className="aspect-square w-full object-cover" sizes="96px" />
@@ -59,7 +94,6 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
             </figure>
           </li>
         ))}
-        <li aria-hidden className="w-[calc(50%-min(250px,45vw))] shrink-0" data-index={-1} />
       </ul>
 
       <div className="mt-2 flex items-center justify-center gap-6">
